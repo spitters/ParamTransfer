@@ -121,6 +121,18 @@ jobs:
             docbuild-lake-${{ hashFiles('docbuild/lakefile.toml', 'docbuild/lean-toolchain', 'lake-manifest.json') }}
             docbuild-lake-
 
+      - name: Add swap and allow overcommit
+        # doc-gen4 documents the whole Mathlib closure and fills the runner's memory; Lake then
+        # cannot start the git processes of the srcUri facets ("resource exhausted (error code: 12,
+        # not enough memory)"), and every page fails with them.
+        run: |
+          sudo fallocate -l 16G /mnt/docgen.swap
+          sudo chmod 600 /mnt/docgen.swap
+          sudo mkswap /mnt/docgen.swap
+          sudo swapon /mnt/docgen.swap
+          sudo sysctl -w vm.overcommit_memory=1
+          free -h
+
       - name: Resolve doc-gen4 + Mathlib (Mathlib versions win)
         run: MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
 
