@@ -104,7 +104,7 @@ example (l : List Nat) (l' : List Nat) (h : List.Forall₂ (· = ·) l l') :
 
 section AxiomAudit
 
-/-- info: 'Transfer.Param.RComp.forIn_list' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.RComp.forIn_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms RComp.forIn_list
 

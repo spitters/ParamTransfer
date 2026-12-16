@@ -133,7 +133,7 @@ example (c : ℤ) :
 
 section AxiomAudit
 
-/-- info: 'Transfer.Param.seqPolyParam' depends on axioms: [propext] -/
+/-- info: 'Transfer.Param.seqPolyParam' depends on axioms: [propext, Classical.choice] -/
 #guard_msgs in
 #print axioms seqPolyParam
 

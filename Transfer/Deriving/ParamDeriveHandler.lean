@@ -1003,7 +1003,7 @@ example (a b : Nat) (y : RoseT Nat)
 
 -- The nested instance's `paramMap` recurses through `List.map`, whose equation
 -- compilation brings in `Quot.sound` (alongside `propext`); both are standard.
-/-- info: 'Transfer.Param.RoseT.param_instance' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.RoseT.param_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms RoseT.param_instance
 

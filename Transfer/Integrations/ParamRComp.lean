@@ -134,7 +134,7 @@ example (c : Id Nat) : RComp (M := Id) (fun a a' => a = a') c c := by param_tran
 
 section AxiomAudit
 
-/-- info: 'Transfer.Param.RComp.forIn_list' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.RComp.forIn_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms RComp.forIn_list
 

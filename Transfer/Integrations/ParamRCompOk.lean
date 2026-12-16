@@ -347,7 +347,7 @@ end ArrayRel
 
 section AxiomAudit
 
-/-- info: 'Transfer.Param.RCompOk.forIn_list' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.RCompOk.forIn_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms RCompOk.forIn_list
 

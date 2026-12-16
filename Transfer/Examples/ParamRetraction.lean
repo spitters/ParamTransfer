@@ -182,11 +182,11 @@ example (p : ℕ) [NeZero p] :
 
 section AxiomAudit
 
-/-- info: 'Transfer.Param.intZModParam' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.intZModParam' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms intZModParam
 
-/-- info: 'Transfer.Param.intZModForallTransfer' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Transfer.Param.intZModForallTransfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms intZModForallTransfer
 
